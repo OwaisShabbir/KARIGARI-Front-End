@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karigari Admin | Escrow & Payouts</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        :root {
+            --primary-orange: #FF8A00;
+            --dark-mocha: #2D241E;
+            --sage: #ABC270;
+            --danger: #FF5252;
+            --gold: #D4AF37;
+        }
+
+        /* Financial Cards */
+        .finance-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px; }
+        .fin-card { 
+            background: white; padding: 25px; border-radius: 20px; 
+            border-bottom: 4px solid #eee; transition: 0.3s;
+        }
+        .fin-card:hover { transform: translateY(-5px); border-bottom-color: var(--primary-orange); }
+        .fin-card i { font-size: 30px; color: var(--primary-orange); margin-bottom: 10px; }
+        .fin-card h3 { font-size: 28px; color: var(--dark-mocha); margin: 5px 0; }
+        .fin-card p { font-size: 13px; color: #968E87; font-weight: 600; }
+
+        /* Payout Table */
+        .payout-table-card { background: white; border-radius: 20px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.02); }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; padding: 15px; border-bottom: 2px solid #f5f5f5; color: #968E87; font-size: 13px; }
+        td { padding: 18px 15px; border-bottom: 1px solid #f9f9f9; font-size: 14px; }
+
+        /* Custom Buttons */
+        .btn-release { 
+            background: var(--sage); color: white; border: none; padding: 8px 15px; 
+            border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.3s;
+        }
+        .btn-release:hover { background: #8ea555; box-shadow: 0 4px 12px rgba(171,194,112,0.3); }
+        
+        .btn-refund { 
+            background: #FFF1F1; color: var(--danger); border: none; padding: 8px 15px; 
+            border-radius: 8px; font-weight: 700; cursor: pointer; margin-left: 5px;
+        }
+
+        .source-tag { font-size: 10px; padding: 3px 8px; border-radius: 5px; font-weight: 800; }
+        .source-market { background: #FFF9C4; color: #996515; }
+        .source-vendor { background: #E3F2FD; color: #1565C0; }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo-section"><h1>KARIGARI</h1></div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class='bx bxs-grid-alt'></i> Dashboard</a></li>
+            <li><a href="vendors.html"><i class='bx bx-store-alt'></i> Vendors</a></li>
+            <li><a href="customers.html"><i class='bx bx-user-voice'></i> Customers</a></li>
+            <li><a href="marketplace.html"><i class='bx bx-shopping-bag'></i> Marketplace</a></li>
+            <li><a href="orders.html"><i class='bx bx-receipt'></i> Orders</a></li>
+            <li class="active"><a href="escrow.html"><i class='bx bx-shield-quarter'></i> Escrow & Payouts</a></li>
+            <li><a href="performance.html"><i class='bx bx-bar-chart-alt-2'></i> Performance</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <div>
+                <h2 style="font-weight: 800;">Escrow & Financials</h2>
+                <p style="font-size: 13px; color: #968E87;">Secure payment holding and vendor payout management.</p>
+            </div>
+            <button class="btn-release" style="padding: 12px 25px;">Download Finance Report</button>
+        </header>
+
+        <div class="container">
+            <div class="finance-grid">
+                <div class="fin-card">
+                    <i class='bx bx-lock-alt'></i>
+                    <p>TOTAL IN ESCROW</p>
+                    <h3>$14,250.00</h3>
+                </div>
+                <div class="fin-card">
+                    <i class='bx bx-wallet-alt'></i>
+                    <p>PENDING PAYOUTS</p>
+                    <h3>$5,800.00</h3>
+                </div>
+                <div class="fin-card">
+                    <i class='bx bx-trending-up'></i>
+                    <p>APP COMMISSION (NET)</p>
+                    <h3 style="color: var(--sage);">$2,410.50</h3>
+                </div>
+            </div>
+
+            <div class="payout-table-card">
+                <h4 style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                    <i class='bx bx-time-five' style="color:var(--primary-orange)"></i> Pending Release Requests
+                </h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Source</th>
+                            <th>Vendor / Designer</th>
+                            <th>Amount</th>
+                            <th>Commission (10%)</th>
+                            <th>Vendor Receives</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="payout-list">
+                        <tr>
+                            <td style="font-weight: 700;">#EX-1001</td>
+                            <td><span class="source-tag source-vendor">VENDOR</span></td>
+                            <td>EcoCrafts Ltd</td>
+                            <td>$150.00</td>
+                            <td>$15.00</td>
+                            <td style="font-weight: 700;">$135.00</td>
+                            <td>
+                                <button class="btn-release" onclick="releaseFunds(this, 'Karigari Studio')">Release</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td style="font-weight: 700;">#VN-5502</td>
+                            <td><span class="source-tag source-vendor">VENDOR</span></td>
+                            <td>EcoCrafts Ltd</td>
+                            <td>$45.00</td>
+                            <td>$4.50</td>
+                            <td style="font-weight: 700;">$40.50</td>
+                            <td>
+                                <button class="btn-release" onclick="releaseFunds(this, 'EcoCrafts Ltd')">Release</button>
+                                <button class="btn-refund" onclick="refundOrder(this)">Refund</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function releaseFunds(btn, name) {
+            if(confirm(`Are you sure you want to release funds to ${name}? This action cannot be undone.`)) {
+                const row = btn.closest('tr');
+                row.style.opacity = '0.5';
+                btn.innerText = "Released";
+                btn.style.background = "#ccc";
+                btn.disabled = true;
+                alert("Funds have been successfully transferred to the vendor's wallet.");
+            }
+        }
+
+        function refundOrder(btn) {
+            if(confirm("Process refund to customer? Funds will be deducted from Escrow.")) {
+                const row = btn.closest('tr');
+                row.remove();
+                alert("Refund processed successfully.");
+            }
+        }
+    </script>
+</body>
+</html>

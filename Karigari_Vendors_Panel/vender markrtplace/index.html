@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KARIGARI | Explore Artisans</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">KARIGARI</div>
+        <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search for heritage, crafts, or regions...">
+        </div>
+        <div class="nav-links">
+            <a href="#">Explore</a>
+            <a href="#">How it Works</a>
+            <button class="btn-login">Login</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="hero">
+            <h1>Discover Authentic <span>Artisans</span></h1>
+            <p>Directly connect with masters of craft from across Pakistan, powered by AI precision.</p>
+        </header>
+
+        <section class="filters">
+            <button class="filter-chip active">All Regions</button>
+            <button class="filter-chip">Gilgit-Baltistan</button>
+            <button class="filter-chip">Multan</button>
+            <button class="filter-chip">Sindh</button>
+            <button class="filter-chip">Kashmir</button>
+        </section>
+
+        <div class="vendor-grid" id="vendorGrid">
+            <div class="vendor-card" onclick="openVendor('Kashmiri Weaves')">
+                <div class="card-banner" style="background-image: url('https://images.unsplash.com/photo-1528808761111-d703770339f8?auto=format&fit=crop&w=500&q=80');">
+                    <span class="badge">TOP RATED</span>
+                </div>
+                <div class="card-content">
+                    <img src="https://ui-avatars.com/api/?name=Kashmiri+Weaves&background=ABC270&color=473C33" class="vendor-logo">
+                    <h3>Kashmiri Weaves</h3>
+                    <p class="location"><i class="fa-solid fa-location-dot"></i> Srinagar / Lahore</p>
+                    <p class="bio">3rd generation Pashmina weavers specializing in floral patterns.</p>
+                    <div class="card-footer">
+                        <div class="rating"><i class="fa-solid fa-star"></i> 4.9 (120)</div>
+                        <button class="btn-visit">Visit Studio</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vendor-card" onclick="openVendor('Multan Blue Art')">
+                <div class="card-banner" style="background-image: url('https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="card-content">
+                    <img src="https://ui-avatars.com/api/?name=Multan+Blue&background=FDA769&color=473C33" class="vendor-logo">
+                    <h3>Multan Blue Art</h3>
+                    <p class="location"><i class="fa-solid fa-location-dot"></i> Multan, Punjab</p>
+                    <p class="bio">Authentic hand-painted ceramics and tiles using cobalt techniques.</p>
+                    <div class="card-footer">
+                        <div class="rating"><i class="fa-solid fa-star"></i> 4.8 (85)</div>
+                        <button class="btn-visit">Visit Studio</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vendor-card" onclick="openVendor('Hunzai Gems')">
+                <div class="card-banner" style="background-image: url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="card-content">
+                    <img src="https://ui-avatars.com/api/?name=Hunzai+Gems&background=473C33&color=white" class="vendor-logo">
+                    <h3>Hunzai Gems</h3>
+                    <p class="location"><i class="fa-solid fa-location-dot"></i> Karimabad, Hunza</p>
+                    <p class="bio">Hand-cut emeralds and rubies set in traditional silver-work.</p>
+                    <div class="card-footer">
+                        <div class="rating"><i class="fa-solid fa-star"></i> 5.0 (42)</div>
+                        <button class="btn-visit">Visit Studio</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

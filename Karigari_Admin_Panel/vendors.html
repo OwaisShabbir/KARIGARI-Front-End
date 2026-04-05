@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Karigari Admin | Seller Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        /* Page Specific Tweaks */
+        .tab-wrapper {
+            display: flex; gap: 30px; margin-bottom: 25px;
+            border-bottom: 1px solid #eee; padding-bottom: 10px;
+        }
+        .tab-item {
+            cursor: pointer; color: #968E87; font-weight: 500;
+            position: relative; padding-bottom: 10px; font-size: 14px;
+        }
+        .tab-item.active { color: var(--primary-orange); font-weight: 700; }
+        .tab-item.active::after {
+            content: ''; position: absolute; bottom: -1px; left: 0;
+            width: 100%; height: 3px; background: var(--primary-orange);
+            border-radius: 10px;
+        }
+
+        .vendor-table { width: 100%; border-collapse: collapse; background: #fff; }
+        .vendor-table th { background: #fafafa; padding: 15px 20px; text-align: left; font-size: 13px; color: #A0968E; border-bottom: 1px solid #eee; }
+        .vendor-table td { padding: 18px 20px; border-bottom: 1px solid #f6f6f6; font-size: 14px; vertical-align: middle; }
+        
+        .status-pill { padding: 4px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+        .verified { background: #e8f5e9; color: #2e7d32; }
+        .pending { background: #fff3e0; color: #ef6c00; }
+        
+        .action-btn { 
+            padding: 8px 16px; border-radius: 8px; border: none; 
+            font-weight: 600; cursor: pointer; font-size: 12px; transition: 0.2s;
+        }
+        .btn-view { background: var(--bg-soft); color: var(--dark-brown); }
+        .btn-approve { background: var(--accent-green); color: white; margin-left: 8px; }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo-section"><h1>KARIGARI</h1></div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class='bx bxs-grid-alt'></i> Dashboard</a></li>
+            <li class="active"><a href="vendors.html"><i class='bx bx-store-alt'></i> Vendors</a></li>
+            <li><a href="customers.html"><i class='bx bx-user-voice'></i> Customers</a></li>
+            <li><a href="marketplace.html"><i class='bx bx-shopping-bag'></i> Marketplace</a></li>
+            <li><a href="orders.html"><i class='bx bx-receipt'></i> Orders</a></li>
+            <li><a href="escrow.html"><i class='bx bx-shield-quarter'></i> Escrow & Payouts</a></li>
+            <li><a href="performance.html"><i class='bx bx-bar-chart-alt-2'></i> Performance</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <div>
+                <h2 style="font-weight: 700; font-size: 20px;">Seller Management</h2>
+                <p style="font-size: 12px; color: #968E87;">Review and verify partner store applications.</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <button title="Refresh List" style="background: none; border: 1px solid #eee; padding: 10px; border-radius: 10px; cursor: pointer;">
+                    <i class='bx bx-refresh' style="font-size: 20px; color: var(--dark-brown);"></i>
+                </button>
+                <button style="background: var(--dark-brown); color: white; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                    <i class='bx bx-download'></i> Export CSV
+                </button>
+                <div style="width: 40px; height: 40px; background: var(--accent-green); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">OS</div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="tab-wrapper">
+                <div class="tab-item active">All Sellers (156)</div>
+                <div class="tab-item">Pending Approval (9)</div>
+                <div class="tab-item">Verified Partners</div>
+                <div class="tab-item">Flagged / Suspended</div>
+            </div>
+
+            <div style="background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.02); overflow: hidden; border: 1px solid rgba(0,0,0,0.03);">
+                <table class="vendor-table">
+                    <thead>
+                        <tr>
+                            <th>Seller Details</th>
+                            <th>Category</th>
+                            <th>Onboarding Date</th>
+                            <th>Status</th>
+                            <th style="text-align: right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <div style="width: 45px; height: 45px; background: var(--bg-soft); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                        <i class='bx bx-store' style="color: var(--primary-orange); font-size: 20px;"></i>
+                                    </div>
+                                    <div>
+                                        <p style="font-weight: 700; font-size: 14px;">Elite Weaves Textile</p>
+                                        <p style="font-size: 11px; color: #968E87;">ID: #VND-99210</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span style="background: #f0f0f0; padding: 4px 10px; border-radius: 6px; font-size: 11px;">Luxury Rugs</span></td>
+                            <td style="color: #968E87; font-size: 13px;">Feb 20, 2026</td>
+                            <td><span class="status-pill pending">Pending</span></td>
+                            <td style="text-align: right;">
+                                <button class="action-btn btn-view">Review Docs</button>
+                                <button class="action-btn btn-approve">Approve Store</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <div style="width: 45px; height: 45px; background: var(--bg-soft); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                        <i class='bx bx-store' style="color: var(--primary-orange); font-size: 20px;"></i>
+                                    </div>
+                                    <div>
+                                        <p style="font-weight: 700; font-size: 14px;">Artisan Hub PK</p>
+                                        <p style="font-size: 11px; color: #968E87;">ID: #VND-88214</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span style="background: #f0f0f0; padding: 4px 10px; border-radius: 6px; font-size: 11px;">Modern Curtains</span></td>
+                            <td style="color: #968E87; font-size: 13px;">Jan 12, 2026</td>
+                            <td><span class="status-pill verified">Verified</span></td>
+                            <td style="text-align: right;">
+                                <button class="action-btn btn-view">View Shop</button>
+                                <button class="action-btn btn-view" style="margin-left: 5px; color: #ff5252;">Suspend</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+:root {
+    --primary-orange: #FDA769; 
+    --accent-green: #ABC270;  
+    --dark-brown: #3E362E;     
+    --sidebar-dark: #231F1C;   
+    --bg-soft: #F9F7F5;
+    --white: #ffffff;
+    --glass: rgba(255, 255, 255, 0.8);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body { display: flex; background: var(--bg-soft); color: var(--dark-brown); overflow-x: hidden; }
+
+/* Premium Sidebar */
+.sidebar {
+    width: 280px; height: 100vh; background: var(--sidebar-dark);
+    position: fixed; transition: all 0.3s ease;
+}
+
+.logo-section {
+    padding: 40px 20px; text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.logo-section h1 { 
+    color: var(--primary-orange); font-size: 26px; font-weight: 800; letter-spacing: 4px; 
+}
+
+.nav-links { list-style: none; padding: 20px 15px; }
+.nav-links li { margin-bottom: 8px; }
+.nav-links li a {
+    padding: 14px 20px; display: flex; align-items: center; gap: 15px;
+    color: #968E87; text-decoration: none; border-radius: 12px; transition: 0.3s;
+}
+
+.nav-links li.active a {
+    background: var(--primary-orange); color: var(--white);
+    box-shadow: 0 10px 20px rgba(253, 167, 105, 0.3);
+}
+
+.nav-links li:not(.active) a:hover { background: rgba(255,255,255,0.05); color: var(--white); }
+
+/* Main Content Area */
+.main-content { margin-left: 280px; width: 100%; padding-bottom: 50px; }
+
+header {
+    height: 80px; background: var(--glass); backdrop-filter: blur(10px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; sticky: top; z-index: 99;
+}
+
+/* Luxury Card Design */
+.container { padding: 40px; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; }
+
+.stat-card {
+    background: var(--white); padding: 25px; border-radius: 24px;
+    border: 1px solid rgba(0,0,0,0.03);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+    position: relative; overflow: hidden;
+}
+
+.stat-card::after {
+    content: ''; position: absolute; top: 0; right: 0; 
+    width: 100px; height: 100px; background: var(--primary-orange);
+    opacity: 0.05; border-radius: 0 0 0 100%;
+}
+
+.stat-card h4 { color: #A0968E; font-size: 13px; font-weight: 500; margin-bottom: 12px; text-transform: uppercase; }
+.stat-card .value { font-size: 30px; font-weight: 700; color: var(--dark-brown); }
+.stat-card i { font-size: 24px; color: var(--primary-orange); margin-bottom: 10px; display: block; }

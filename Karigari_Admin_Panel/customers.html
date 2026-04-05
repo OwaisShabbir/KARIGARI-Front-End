@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Karigari Admin | Customer Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        /* Drawer Styling - Specifically for this page */
+        .details-drawer {
+            position: fixed; top: 0; right: -500px; width: 450px; height: 100vh;
+            background: white; box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); z-index: 2000; padding: 30px;
+            overflow-y: auto;
+        }
+        .details-drawer.active { right: 0; }
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4); display: none; z-index: 1500;
+        }
+        .overlay.active { display: block; }
+        
+        .section-title { font-size: 14px; font-weight: 700; margin: 25px 0 10px; color: var(--dark-brown); border-bottom: 1px solid #eee; padding-bottom: 5px; }
+        .data-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #eee; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo-section"><h1>KARIGARI</h1></div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class='bx bxs-grid-alt'></i> Dashboard</a></li>
+            <li><a href="vendors.html"><i class='bx bx-store-alt'></i> Vendors</a></li>
+            <li class="active"><a href="customers.html"><i class='bx bx-user-voice'></i> Customers</a></li>
+            <li><a href="marketplace.html"><i class='bx bx-shopping-bag'></i> Marketplace</a></li>
+            <li><a href="orders.html"><i class='bx bx-receipt'></i> Orders</a></li>
+            <li><a href="escrow.html"><i class='bx bx-shield-quarter'></i> Escrow & Payouts</a></li>
+            <li><a href="performance.html"><i class='bx bx-bar-chart-alt-2'></i> Performance</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <div>
+                <h2 style="font-weight: 700; font-size: 22px;">Customer Insights</h2>
+                <p style="font-size: 12px; color: #968E87;">Manage users, view wishlists, and track order history.</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div class="avatar" style="width: 45px; height: 45px; background: var(--accent-green); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">OS</div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div style="background: white; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.02); overflow: hidden; border: 1px solid rgba(0,0,0,0.03);">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="text-align: left; background: #fafafa;">
+                            <th style="padding: 20px; color: #A0968E; font-size: 13px;">Customer</th>
+                            <th style="color: #A0968E; font-size: 13px;">Email Address</th>
+                            <th style="color: #A0968E; font-size: 13px;">Status</th>
+                            <th style="text-align: right; padding-right: 30px; color: #A0968E; font-size: 13px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 20px;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <div style="width: 40px; height: 40px; background: var(--bg-soft); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-orange); font-weight: bold;">AS</div>
+                                    <span style="font-weight: 600;">Ali Salman</span>
+                                </div>
+                            </td>
+                            <td style="color: #666;">ali.salman@karigari.pk</td>
+                            <td><span style="background: #e8f5e9; color: #2e7d32; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700;">ACTIVE</span></td>
+                            <td style="text-align: right; padding-right: 30px;">
+                                <button onclick="openProfile('Ali Salman', 'ali.salman@karigari.pk')" style="background: var(--primary-orange); color: white; border: none; padding: 10px 20px; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 12px; transition: 0.3s;">
+                                    View Profile
+                                </button>
+                            </td>
+                        </tr>
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div class="overlay" id="overlay" onclick="closeProfile()"></div>
+    <div class="details-drawer" id="profileDrawer">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="font-size: 18px; font-weight: 700;">Customer Profile</h3>
+            <i class='bx bx-x' style="font-size: 28px; cursor: pointer; color: #968E87;" onclick="closeProfile()"></i>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; padding-bottom: 20px; border-bottom: 1px solid #f0f0f0;">
+            <div id="drawerInitial" style="width: 80px; height: 80px; background: var(--primary-orange); color: white; border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 800; box-shadow: 0 10px 20px rgba(253, 167, 105, 0.2);">AS</div>
+            <h2 id="drawerName" style="margin-top: 15px; font-size: 22px;">Ali Salman</h2>
+            <p id="drawerEmail" style="color: #968E87; font-size: 13px;"></p>
+        </div>
+
+        <div class="section-title">Order History</div>
+        <div class="data-item"><span>Handmade Woolen Rug (#KRG-101)</span> <strong>PKR 15,000</strong></div>
+        <div class="data-item"><span>Traditional Clay Vase (#KRG-205)</span> <strong>PKR 2,500</strong></div>
+
+        <div class="section-title">Current Wishlist</div>
+        <div class="data-item"><span>Luxury Cotton Bedspread</span> <strong>PKR 8,500</strong></div>
+        <div class="data-item"><span>Silk Embroidered Pillow</span> <strong>PKR 3,200</strong></div>
+
+        <div style="margin-top: 40px; display: flex; gap: 10px;">
+            <button style="flex: 1; background: var(--bg-soft); color: var(--dark-brown); border: none; padding: 12px; border-radius: 12px; font-weight: 600; cursor: pointer;">Send Message</button>
+            <button style="flex: 1; background: #ffebee; color: #c62828; border: none; padding: 12px; border-radius: 12px; font-weight: 600; cursor: pointer;">Block User</button>
+        </div>
+    </div>
+
+    <script>
+        function openProfile(name, email) {
+            document.getElementById('drawerName').innerText = name;
+            document.getElementById('drawerEmail').innerText = email;
+            document.getElementById('drawerInitial').innerText = name.split(' ').map(n => n[0]).join('');
+            document.getElementById('profileDrawer').classList.add('active');
+            document.getElementById('overlay').classList.add('active');
+        }
+
+        function closeProfile() {
+            document.getElementById('profileDrawer').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+        }
+    </script>
+</body>
+</html>

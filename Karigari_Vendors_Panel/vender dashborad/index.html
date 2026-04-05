@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karigari | Professional Vendor Suite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Services Section ke liye extra UI elements jo style.css mein shayad na hon */
+        .checkbox-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+        .checkbox-item { background: #F9F9F9; padding: 12px; border-radius: 10px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; border: 1px solid #eee; }
+        .checkbox-item input { width: auto; cursor: pointer; }
+        .service-list-card { background: white; padding: 20px; border-radius: 15px; border-left: 5px solid #ABC270; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-sq">K</div>
+                <h2>Kari<span>gari</span></h2>
+            </div>
+
+            <nav>
+                <div class="nav-label">Main Menu</div>
+                <button class="nav-btn active" onclick="showView('overview', this)">
+                    <i class="fa-solid fa-house"></i> Overview
+                </button>
+                <button class="nav-btn" onclick="showView('orders', this)">
+                    <i class="fa-solid fa-box"></i> Orders
+                </button>
+                <button class="nav-btn" onclick="showView('earnings', this)">
+                    <i class="fa-solid fa-wallet"></i> Earnings
+                </button>
+                <button class="nav-btn" onclick="showView('services', this)">
+                    <i class="fa-solid fa-screwdriver-wrench"></i> My Services
+                </button>
+
+                <div class="nav-label">Account</div>
+                <button class="nav-btn" onclick="showView('profile', this)">
+                    <i class="fa-solid fa-shop"></i> My Shop Profile
+                </button>
+                <button class="nav-btn logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <small>Vendor ID: #KG-786</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search orders, designs...">
+                </div>
+                <div class="header-right">
+                    <i class="fa-regular fa-bell"></i>
+                    <div class="vendor-profile-trigger">
+                        <img src="https://ui-avatars.com/api/?name=Ali+Khan&background=ABC270&color=473C33" id="header-avatar" alt="Vendor">
+                        <div class="v-name">
+                            <strong id="display-name">Ali Khan</strong>
+                            <span>Verified Shop</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-body">
+                
+                <section id="overview" class="view-section active">
+                    <div class="welcome-msg">
+                        <h1>Good Morning, <span id="welcome-name">Ali</span>! 👋</h1>
+                        <p>Here's what's happening with your shop today.</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="card stat-card">
+                            <div class="icon-circle green"><i class="fa-solid fa-money-bill-trend-up"></i></div>
+                            <div class="stat-info">
+                                <small>Total Revenue</small>
+                                <h3>$12000</h3>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="icon-circle orange"><i class="fa-solid fa-bag-shopping"></i></div>
+                            <div class="stat-info">
+                                <small>Active Orders</small>
+                                <h3>12</h3>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="icon-circle blue"><i class="fa-solid fa-palette"></i></div>
+                            <div class="stat-info">
+                                <small>Designs Published</small>
+                                <h3>45</h3>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="orders" class="view-section">
+                    <div class="section-header">
+                        <h2>Order Management</h2>
+                        <p>Track and manage your customer orders.</p>
+                    </div>
+                    <div class="card table-card">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Product Design</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#KG-9921</td>
+                                    <td><div class="td-design"><img src="https://images.unsplash.com/photo-1528808761111-d703770339f8?w=50&h=50&fit=crop" alt=""> Floral Pashmina</div></td>
+                                    <td>Sara Khan</td>
+                                    <td>02 March 2026</td>
+                                    <td><span class="status-pill processing">Processing</span></td>
+                                    <td><button class="btn-small" onclick="updateStatus(this)">Ship Order</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#KG-9915</td>
+                                    <td><div class="td-design"><img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=50&h=50&fit=crop" alt=""> Blue Pottery</div></td>
+                                    <td>Zainab Ahmed</td>
+                                    <td>28 Feb 2026</td>
+                                    <td><span class="status-pill completed">Completed</span></td>
+                                    <td><button class="btn-small secondary">Details</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="earnings" class="view-section">
+                    <div class="section-header">
+                        <h2>Financial Overview</h2>
+                        <p>Monitor your sales performance and payouts.</p>
+                    </div>
+                    <div class="grid-2">
+                        <div class="card">
+                            <h3>Monthly Revenue</h3>
+                            <div class="chart-bars">
+                                <div class="bar" style="height: 40%;"><span>Jan</span></div>
+                                <div class="bar" style="height: 65%;"><span>Feb</span></div>
+                                <div class="bar" style="height: 90%;"><span>Mar</span></div>
+                            </div>
+                        </div>
+                        <div class="card payout-info">
+                            <h3>Current Balance</h3>
+                            <h1 class="amount-large">Rs. 32,850</h1>
+                            <button class="btn-withdraw" onclick="handleWithdrawal()">Request Payout</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="services" class="view-section">
+                    <div class="section-header">
+                        <h2>Service Capabilities</h2>
+                        <p>Define what products you can manufacture from customer designs.</p>
+                    </div>
+                    
+                    <div class="grid-2" style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 25px;">
+                        
+                        <div class="card profile-edit-card" style="padding: 30px;">
+                            <h3 style="margin-bottom: 20px;">Add New Service Offering</h3>
+                            
+                            <div class="form-body" style="padding-top: 0;">
+                                <div class="form-group">
+                                    <label>What can you make?</label>
+                                    <select id="service-type-input" style="width: 100%; padding: 12px; border: 1px solid #E0E0E0; border-radius: 10px;">
+                                        <option>Custom Hand-Tufted Rug</option>
+                                        <option>Premium Velvet Curtains</option>
+                                        <option>Embroidered Wall Art</option>
+                                        <option>Printed Cushion Covers</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Materials You Provide</label>
+                                    <div class="checkbox-group">
+                                        <label class="checkbox-item"><input type="checkbox" checked> Pure Wool</label>
+                                        <label class="checkbox-item"><input type="checkbox" checked> Acrylic</label>
+                                        <label class="checkbox-item"><input type="checkbox"> Cotton Yarn</label>
+                                        <label class="checkbox-item"><input type="checkbox" checked> Polyester</label>
+                                        <label class="checkbox-item"><input type="checkbox"> Bamboo Silk</label>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Base Price ($) <small>(Per sq. ft or unit)</small></label>
+                                        <input type="number" placeholder="e.g. 15.00">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Est. Making Time</label>
+                                        <select style="width: 100%; padding: 12px; border: 1px solid #E0E0E0; border-radius: 10px;">
+                                            <option>3 - 5 Days</option>
+                                            <option>1 - 2 Weeks</option>
+                                            <option>2 - 4 Weeks</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Service Description & Customization Limits</label>
+                                    <textarea rows="4" placeholder="Mention size limitations, thickness, or care instructions for the customer..."></textarea>
+                                </div>
+
+                                <button class="btn-save" style="width: 100%;">Publish Service Capability</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 style="margin-bottom: 20px;">Your Active Services</h3>
+                            
+                            <div style="display: flex; flex-direction: column; gap: 15px;">
+                                <div class="service-list-card">
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <strong style="color: #473C33;">Custom Hand-Tufted Rug</strong>
+                                        <span style="color: #FF8A00; font-weight: 700;">$12.00/sq.ft</span>
+                                    </div>
+                                    <p style="font-size: 12px; color: #968E87; margin: 8px 0;">Materials: Pure Wool, Acrylic</p>
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                                        <span class="status-pill completed" style="background: #E8F5E9; color: #2E7D32;">Active</span>
+                                        <a href="#" style="font-size: 12px; color: #473C33; text-decoration: underline; font-weight: 600;">Edit Service</a>
+                                    </div>
+                                </div>
+
+                                <div class="service-list-card" style="border-left-color: #ddd;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <strong style="color: #999;">Embroidered Wall Art</strong>
+                                        <span style="color: #999; font-weight: 700;">$45.00/unit</span>
+                                    </div>
+                                    <p style="font-size: 12px; color: #999; margin: 8px 0;">Materials: Cotton Canvas</p>
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                                        <span class="status-pill processing" style="background: #eee; color: #666;">Paused</span>
+                                        <a href="#" style="font-size: 12px; color: #473C33; text-decoration: underline; font-weight: 600;">Resume</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="profile" class="view-section">
+                    <h2 style="margin-bottom: 20px;">Edit Shop Profile</h2>
+                    <div class="card profile-edit-card">
+                        <div class="profile-banner">
+                            <div class="profile-avatar-container">
+                                <img src="https://ui-avatars.com/api/?name=Ali+Khan&background=ABC270&color=473C33" id="profile-preview" alt="Shop Avatar">
+                            </div>
+                        </div>
+                        <div class="form-body">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Business Name (Public)</label>
+                                    <input type="text" id="shop-name-input" value="Ali Khan Verified Shop">
+                                </div>
+                                <div class="form-group">
+                                    <label>City / Region</label>
+                                    <select id="shop-region-input">
+                                        <option>Multan</option>
+                                        <option>Lahore</option>
+                                        <option>Peshawar</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                    <label>Artisan Story (Bio)</label>
+                                    <textarea id="shop-bio-input" rows="4">abcdf......</textarea>
+                            </div>
+                            <button class="btn-save" onclick="saveProfileChanges()">Save Settings</button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

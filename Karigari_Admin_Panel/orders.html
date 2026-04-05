@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karigari Admin | Order Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        :root {
+            --primary-orange: #FF8A00;
+            --dark-mocha: #2D241E;
+            --sage: #ABC270;
+            --marketplace-gold: #D4AF37; /* For Exclusive Designs */
+        }
+
+        /* Tabs Styling */
+        .order-tabs { display: flex; gap: 20px; margin-bottom: 25px; border-bottom: 1px solid #eee; }
+        .tab-btn { 
+            padding: 12px 25px; border: none; background: none; cursor: pointer; 
+            font-weight: 700; color: #968E87; position: relative; transition: 0.3s;
+        }
+        .tab-btn.active { color: var(--dark-mocha); }
+        .tab-btn.active::after { 
+            content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; 
+            background: var(--primary-orange); border-radius: 10px;
+        }
+
+        /* Type Badges */
+        .type-badge { padding: 4px 10px; border-radius: 6px; font-size: 10px; font-weight: 800; display: inline-block; }
+        .type-exclusive { background: #FFF9C4; color: #996515; border: 1px solid var(--marketplace-gold); }
+        .type-vendor { background: #F5F5F5; color: #616161; }
+
+        .order-section { display: none; }
+        .order-section.active { display: block; }
+
+        /* Status Colors */
+        .badge { padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+        .pending { background: #FFF3E0; color: #EF6C00; }
+        .delivered { background: #E8F5E9; color: #2E7D32; }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo-section"><h1>KARIGARI</h1></div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class='bx bxs-grid-alt'></i> Dashboard</a></li>
+            <li><a href="vendors.html"><i class='bx bx-store-alt'></i> Vendors</a></li>
+            <li><a href="customers.html"><i class='bx bx-user-voice'></i> Customers</a></li>
+            <li><a href="marketplace.html"><i class='bx bx-shopping-bag'></i> Marketplace</a></li>
+            <li class="active"><a href="orders.html"><i class='bx bx-receipt'></i> Orders</a></li>
+            <li><a href="escrow.html"><i class='bx bx-shield-quarter'></i> Escrow & Payouts</a></li>
+            <li><a href="performance.html"><i class='bx bx-bar-chart-alt-2'></i> Performance</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <div>
+                <h2 style="font-weight: 800;">Order Streams</h2>
+                <p style="font-size: 13px; color: #968E87;">Segregated view for Exclusive Marketplace vs Vendor Stock.</p>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="order-tabs">
+                <button class="tab-btn active" onclick="switchOrders(event, 'marketplace-orders')">
+                    Marketplace (1/1 Designs)
+                </button>
+                <button class="tab-btn" onclick="switchOrders(event, 'vendor-orders')">
+                    Vendor Catalog Orders
+                </button>
+            </div>
+
+            <div id="marketplace-orders" class="order-section active">
+                <div class="order-table-card" style="background:white; border-radius:20px; padding:20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <h4 style="margin-bottom:15px; color:var(--marketplace-gold);">✨ Exclusive Design Sales</h4>
+                    <table style="width:100%; border-collapse:collapse;">
+                        <thead style="text-align:left; background:#fafafa;">
+                            <tr>
+                                <th style="padding:15px;">Order ID</th>
+                                <th>Design Item</th>
+                                <th>Designer/Artist</th>
+                                <th>Customer</th>
+                                <th>Final Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom:1px solid #eee;">
+                                <td style="padding:15px; font-weight:700;">#EX-1001</td>
+                                <td>
+                                    <span class="type-badge type-exclusive">1/1 EXCLUSIVE</span><br>
+                                    <strong style="font-size:14px;">Vintage Rose</strong>
+                                </td>
+                                <td>Karigari Studio</td>
+                                <td>Ali Salman</td>
+                                <td style="font-weight:800; color:var(--primary-orange);">$120.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="vendor-orders" class="order-section">
+                <div class="order-table-card" style="background:white; border-radius:20px; padding:20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <h4 style="margin-bottom:15px; color:var(--sage);">📦 Bulk/Catalog Sales</h4>
+                    <table style="width:100%; border-collapse:collapse;">
+                        <thead style="text-align:left; background:#fafafa;">
+                            <tr>
+                                <th style="padding:15px;">Order ID</th>
+                                <th>Vendor Item</th>
+                                <th>Store Name</th>
+                                <th>Customer</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom:1px solid #eee;">
+                                <td style="padding:15px; font-weight:700;">#VN-5502</td>
+                                <td>
+                                    <span class="type-badge type-vendor">CATALOG</span><br>
+                                    <strong style="font-size:14px;">Handmade Persian Rug</strong>
+                                </td>
+                                <td>EcoCrafts Ltd</td>
+                                <td>Ali Salman</td>
+                                <td style="font-weight:700;">$450.00</td>
+                                <td><span class="badge delivered">Delivered</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        function switchOrders(evt, sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.order-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            // Deactivate all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
